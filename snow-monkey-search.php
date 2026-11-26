@@ -272,24 +272,13 @@ class Bootstrap {
 	 * If the paging destination does not exist, redirect to the first page.
 	 */
 	public function _template_redirect() {
-		global $wp_query;
-
 		if ( is_null( filter_input( INPUT_GET, 'snow-monkey-search' ) ) ) {
 			return;
 		}
 
 		if ( is_404() && 1 < get_query_var( 'paged' ) ) {
-			$request_uri = wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			if ( $request_uri ) {
-				$sub_directory = parse_url( $home_url, PHP_URL_PATH ) ?? '';
-				$absolute_path = preg_replace( '|^' . preg_quote( $sub_directory ) . '|', '', $request_uri );
-				$redirect      = untrailingslashit( $home_url ) . $absolute_path;
-				$redirect      = preg_replace( '|/page/\d+|', '', $redirect );
-				$redirect      = preg_replace( '|paged=\d+|', '', $redirect );
-
-				wp_safe_redirect( $redirect );
-				exit;
-			}
+			wp_safe_redirect( get_pagenum_link( 1, false ) );
+			exit;
 		}
 	}
 }
