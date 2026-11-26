@@ -34,7 +34,7 @@ if ( 'checks' === $control_type || 'radios' === $control_type || 'select' === $c
 			$decoded                    = is_array( $decoded ) ? $decoded : array( $value => $value );
 			$decoded                    = is_array( $decoded ) && ! $decoded ? array( '' => '' ) : $decoded;
 			$options[ key( $decoded ) ] = array(
-				'value' => key( $decoded ),
+				'value' => (string) key( $decoded ),
 				'label' => current( $decoded ),
 			);
 		}
