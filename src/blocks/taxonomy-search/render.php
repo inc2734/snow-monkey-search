@@ -151,7 +151,7 @@ $block_wrapper = get_block_wrapper_attributes( array( 'class' => 'sms-taxonomy-s
 									selected
 								<?php endif; ?>
 							>
-								<?php echo esc_html( str_repeat( '&#160;&#160;', $_term->depth ) . ' ' . $_term->name ); ?>
+								<?php echo esc_html( str_repeat( '&#160;&#160;', $_term->depth ?? 0 ) . ' ' . $_term->name ); ?>
 							</option>
 						<?php endforeach; ?>
 					</select>
